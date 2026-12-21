@@ -1,6 +1,8 @@
 # NextView 职鉴 · 沉浸式多模态智能面试与职业能力提升系统
 
-> **Live Demo (GitHub Pages HTTPS)**: https://whw061146.github.io/NextView/
+> ### 🚀 在线体验（GitHub Pages HTTPS 交互网页）
+> **👉 点击直接打开可视化系统：[https://whw061146.github.io/NextView/](https://whw061146.github.io/NextView/)**
+> （无需部署服务器，支持桌面端与手机端直接打开、真实摄像头 rPPG 心率与语音面试演示）
 
 **NextView 职鉴** 是一套面向求职者与用人单位的双端协同多模态智能面试平台，融合非结构化简历解析、跨领域名企真题知识图谱、MIR 三级渐进式动态追问、浏览器端非接触式 CHROM rPPG 生理感知与 SQI 质量门控、CatMind 360° 可回溯证据复核以及 vLLM 高并发推理监控大屏。
 

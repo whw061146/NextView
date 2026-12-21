@@ -401,6 +401,7 @@ export function translateZhToEn(raw: string): string {
 const originalTextMap = new WeakMap<Text, string>();
 const appliedEnMap = new WeakMap<Text, string>();
 const originalPlaceholderMap = new WeakMap<Element, string>();
+const appliedPlaceholderMap = new WeakMap<Element, string>();
 
 let observer: MutationObserver | null = null;
 let currentMode: 'zh' | 'en' = 'zh';
@@ -415,21 +416,21 @@ function processTextNode(node: Text) {
 
   if (currentMode === 'en') {
     if (appliedEnMap.get(node) === val) return;
-    if (!originalTextMap.has(node) || HAS_CJK.test(val)) {
-      originalTextMap.set(node, val);
-    }
-    const orig = originalTextMap.get(node) || val;
-    const translated = translateZhToEn(orig);
+    if (!HAS_CJK.test(val)) return;
+    const translated = translateZhToEn(val);
     if (translated !== val) {
+      originalTextMap.set(node, val);
       appliedEnMap.set(node, translated);
       node.nodeValue = translated;
     }
   } else {
     const orig = originalTextMap.get(node);
-    if (orig !== undefined && node.nodeValue !== orig) {
-      appliedEnMap.delete(node);
+    const applied = appliedEnMap.get(node);
+    if (orig !== undefined && applied === node.nodeValue) {
       node.nodeValue = orig;
     }
+    appliedEnMap.delete(node);
+    originalTextMap.delete(node);
   }
 }
 
@@ -438,14 +439,22 @@ function processElementAttrs(el: Element) {
     const ph = el.getAttribute('placeholder');
     if (ph) {
       if (currentMode === 'en') {
-        if (!originalPlaceholderMap.has(el) || HAS_CJK.test(ph)) {
+        if (appliedPlaceholderMap.get(el) === ph) return;
+        if (!HAS_CJK.test(ph)) return;
+        const tr = translateZhToEn(ph);
+        if (tr !== ph) {
           originalPlaceholderMap.set(el, ph);
+          appliedPlaceholderMap.set(el, tr);
+          el.setAttribute('placeholder', tr);
         }
-        const tr = translateZhToEn(originalPlaceholderMap.get(el) || ph);
-        if (tr !== ph) el.setAttribute('placeholder', tr);
       } else {
         const orig = originalPlaceholderMap.get(el);
-        if (orig && ph !== orig) el.setAttribute('placeholder', orig);
+        const applied = appliedPlaceholderMap.get(el);
+        if (orig !== undefined && applied === ph) {
+          el.setAttribute('placeholder', orig);
+        }
+        appliedPlaceholderMap.delete(el);
+        originalPlaceholderMap.delete(el);
       }
     }
   }
