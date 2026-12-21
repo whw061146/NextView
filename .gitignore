@@ -1,0 +1,19 @@
+# Dependencies & Virtual Environments
+node_modules/
+frontend/node_modules/
+backend/.venv/
+.venv/
+__pycache__/
+*.py[cod]
+
+# Build artifacts & local runtime databases
+frontend/dist/
+backend/*.db
+backend/*.sqlite3
+
+# Secrets & OS files
+.env
+.env.*
+!.env.example
+.DS_Store
+*.log
